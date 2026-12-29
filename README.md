@@ -28,6 +28,10 @@ To install locally, do the following:
 
 Once the installation is complete, you can run the server by running the command: `server` . The server would start listening for clients at port 8000. You can change the port by adding the flag `--port` to the command. Eg. `server --port 8888`
 
+The server stores `clients_data.txt` in the system temporary directory by default.
+Use `server --clients-data-dir "path to data"` to select an existing writable
+directory, including a Windows path.
+
 For more information, run `server --help`
 
 ## How to run a Client?:

@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
 
+from tempfile import gettempdir
+
 import click
 from app.server import server as Server
 
@@ -18,12 +20,18 @@ from app.server import server as Server
     help="Enable debug mode",
     default=False,
 )
-def server(port,debug):
+@click.option(
+    "--clients-data-dir",
+    type=click.Path(exists=True, file_okay=False, writable=True),
+    default=gettempdir,
+    help="Directory for clients_data.txt (defaults to the system temp directory).",
+)
+def server(port, debug, clients_data_dir):
     """
     A server that listens for clients on a given port and lets them communicate with each other via sockets.
     """
 
-    s = Server(port, debug)
+    s = Server(port, debug, clients_data_dir=clients_data_dir)
     s.listen_and_serve()
 
 
